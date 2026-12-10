@@ -2,6 +2,9 @@
 
 {% block title %}{{ page.title }} — Arsh{% endblock title %}
 {% block description %}{{ page.description or config.description }}{% endblock description %}
+{% block og_title %}{{ page.title }} — Arsh{% endblock og_title %}
+{% block og_description %}{{ page.description or config.description }}{% endblock og_description %}
+{% block og_type %}article{% endblock og_type %}
 
 {% block content %}
   <article class="post">
@@ -12,6 +15,11 @@
     <div class="body">
 {{ page.content | safe }}
     </div>
-    <p class="post-foot"><a href="/posts/">← All posts</a></p>
+    <nav class="post-foot" aria-label="Post navigation">
+      <a href="/posts/">← All posts</a>
+      {% if page.lower or page.higher %}
+      <span class="post-nav">{% if page.lower %}<a href="{{ page.lower.path | safe }}">← {{ page.lower.title }}</a>{% endif %}{% if page.lower and page.higher %} · {% endif %}{% if page.higher %}<a href="{{ page.higher.path | safe }}">{{ page.higher.title }} →</a>{% endif %}</span>
+      {% endif %}
+    </nav>
   </article>
 {% endblock content %}

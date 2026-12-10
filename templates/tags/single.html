@@ -13,7 +13,7 @@
     <div>
       <ul class="postlist">
         {% for p in term.pages %}
-        <li><time datetime="{{ p.date }}">{{ p.date }}</time><a href="{{ p.path | safe }}">{{ p.title }}</a></li>
+        <li><time datetime="{{ p.date }}">{{ p.date }}</time><div><a href="{{ p.path | safe }}">{{ p.title }}</a>{% if p.description %}<p class="desc">{{ p.description }}</p>{% endif %}</div></li>
         {% endfor %}
       </ul>
       <p class="more"><a href="/posts/">All posts</a></p>

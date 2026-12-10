@@ -2,6 +2,8 @@
 
 {% block title %}Posts — Arsh{% endblock title %}
 {% block description %}{{ section.description or config.description }}{% endblock description %}
+{% block og_title %}Posts — Arsh{% endblock og_title %}
+{% block og_description %}{{ section.description or config.description }}{% endblock og_description %}
 
 {% block content %}
   <section class="page-head">
@@ -15,7 +17,7 @@
       {% if section.pages | length > 0 %}
       <ul class="postlist">
         {% for p in section.pages %}
-        <li><time datetime="{{ p.date }}">{{ p.date }}</time><a href="{{ p.path | safe }}">{{ p.title }}</a></li>
+        <li><time datetime="{{ p.date }}">{{ p.date }}</time><div><a href="{{ p.path | safe }}">{{ p.title }}</a>{% if p.description %}<p class="desc">{{ p.description }}</p>{% endif %}</div></li>
         {% endfor %}
       </ul>
       {% else %}

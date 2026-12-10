@@ -7,6 +7,11 @@
 {% block robots %}{% endblock robots %}
 <title>{% block title %}{{ config.title }}{% endblock title %}</title>
 <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+{% if current_url is defined %}<link rel="canonical" href="{{ current_url | safe }}">{% endif %}
+<meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock og_title %}">
+<meta property="og:description" content="{% block og_description %}{{ config.description }}{% endblock og_description %}">
+<meta property="og:type" content="{% block og_type %}website{% endblock og_type %}">
+{% if current_url is defined %}<meta property="og:url" content="{{ current_url | safe }}">{% endif %}
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/style.css">
 <link rel="alternate" type="application/atom+xml" title="Arsh: posts" href="/atom.xml">

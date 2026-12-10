@@ -121,5 +121,5 @@ blockquote cite{display:block;margin-top:10px;font-style:normal;font-size:14px;l
 .body hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
 .body table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:16px}
 .body th,.body td{border:1px solid var(--rule);padding:6px 10px;text-align:left}
-.post-foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);font-size:15px}
+.post-foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
 h1{font-weight:700;letter-spacing:-.03em}

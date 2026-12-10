@@ -15,7 +15,7 @@
       {% if section.pages | length > 0 %}
       <ul class="postlist">
         {% for p in section.pages %}
-        <li><time datetime="{{ p.date }}">{{ p.date }}</time><a href="{{ p.path | safe }}">{{ p.title }}</a></li>
+        <li><time datetime="{{ p.date }}">{{ p.date }}</time><div><a href="{{ p.path | safe }}">{{ p.title }}</a>{% if p.description %}<p class="desc">{{ p.description }}</p>{% endif %}</div></li>
         {% endfor %}
       </ul>
       {% else %}

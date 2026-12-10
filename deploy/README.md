@@ -97,7 +97,7 @@ systemctl --user daemon-reload
 systemctl --user enable --now arsh-deploy.timer
 ```
 
-DNS: `unico.quest` must point at the server (same address as `vault.unico.quest`).
+DNS: `unico.quest` must point at the server.
 
 ## Roll back the whole setup
 

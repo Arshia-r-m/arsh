@@ -2,6 +2,7 @@
 base_url = "https://unico.quest"
 title = "Arsh — code for freedom & sovereignty."
 description = "Arsh builds tech for freedom and sovereignty: tools you can run, read and own without asking anyone."
+author = "Arsh"
 default_language = "en"
 
 # Atom feed of all dated posts at /atom.xml

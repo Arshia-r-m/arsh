@@ -46,7 +46,7 @@ CURRENT="$SITE/current"         # relative symlink -> releases/<sha>
 EXCLUDES=(.github deploy README.md LICENSE .gitignore .gitattributes)
 
 # Validation limits.
-ALLOWED_EXT='html|css|txt|xml|png|jpg|jpeg|gif|webp|avif|svg|ico|woff|woff2'
+ALLOWED_EXT='html|css|txt|xml|xsl|png|jpg|jpeg|gif|webp|avif|svg|ico|woff|woff2'
 MAX_FILE_BYTES=$((10 * 1024 * 1024))
 MAX_TOTAL_BYTES=$((100 * 1024 * 1024))
 
@@ -84,7 +84,7 @@ validate_dir() {
   (( total <= MAX_TOTAL_BYTES )) || die "site is $total bytes, limit $MAX_TOTAL_BYTES"
 
   # No JavaScript: script tags, inline event handlers, javascript: URLs.
-  bad=$(find "$dir" -type f \( -iname '*.html' -o -iname '*.svg' -o -iname '*.xml' \) -print0 |
+  bad=$(find "$dir" -type f \( -iname '*.html' -o -iname '*.svg' -o -iname '*.xml' -o -iname '*.xsl' \) -print0 |
         xargs -0 -r grep -EilI '<script|<[^>]*[[:space:]]on[a-z]+[[:space:]]*=|javascript:' || true)
   [[ -z "$bad" ]] || die "JavaScript found in:"$'\n'"${bad//$dir\//}"
 

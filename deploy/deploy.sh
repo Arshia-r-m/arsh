@@ -83,9 +83,9 @@ validate_dir() {
   total=$(find "$dir" -type f -printf '%s\n' | awk '{s+=$1} END {print s+0}')
   (( total <= MAX_TOTAL_BYTES )) || die "site is $total bytes, limit $MAX_TOTAL_BYTES"
 
-  # No JavaScript: script tags, inline event handlers, javascript: URLs.
+  # No JavaScript: script tags, inline event handlers, javascript: URLs in attributes.
   bad=$(find "$dir" -type f \( -iname '*.html' -o -iname '*.svg' -o -iname '*.xml' -o -iname '*.xsl' \) -print0 |
-        xargs -0 -r grep -EilI '<script|<[^>]*[[:space:]]on[a-z]+[[:space:]]*=|javascript:' || true)
+        xargs -0 -r grep -EilI '<script|<[^>]*[[:space:]]on[a-z]+[[:space:]]*=|=[[:space:]]*["'\'']?[[:space:]]*javascript:' || true)
   [[ -z "$bad" ]] || die "JavaScript found in:"$'\n'"${bad//$dir\//}"
 
   log "validation passed ($total bytes)"

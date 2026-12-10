@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/atom.xsl" type="text/xsl"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
     <title>Arsh — code for freedom &amp; sovereignty.</title>
     <subtitle>Arsh builds tech for freedom and sovereignty: tools you can run, read and own without asking anyone.</subtitle>
@@ -13,7 +14,7 @@
         <updated>2026-11-25T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+            <name>Arsh</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://unico.quest/posts/how-this-site-is-built/"/>

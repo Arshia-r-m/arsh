@@ -88,7 +88,10 @@ blockquote cite{display:block;margin-top:10px;font-style:normal;font-size:14px;l
 .keyring dd{margin:8px 0 0}
 .npub{display:block;font-family:var(--font-mono);font-size:15px;line-height:1.5;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;cursor:text;padding:10px 12px;border:1px solid var(--rule);border-left:3px solid var(--accent)}
 .npub::selection{background:var(--accent);color:var(--bg)}
-/* relay mesh: the note hops key → relay → relay → relay → you, one stop at a time, then rests */
+/* relay mesh: the note hops key → relay → relay → relay → you, one stop at a time, then rests.
+   Stops start .4s apart in a 6s cycle, and each stays lit for less than that gap (6.6% of 6s),
+   so exactly one stop is lit at a time. The last one holds a beat longer: the note arrived.
+   Crossing takes 2s, then the whole row rests until the next note. */
 .mesh{display:flex;align-items:center;gap:6px;margin-top:16px;font-size:20px;line-height:1}
 .mesh i{flex:1 1 0;max-width:44px;border-top:1px dashed var(--rule)}
 .mesh span{animation:hop 6s steps(1,end) infinite;opacity:.35}
@@ -96,11 +99,17 @@ blockquote cite{display:block;margin-top:10px;font-style:normal;font-size:14px;l
 .mesh span:nth-of-type(2){animation-delay:.4s}
 .mesh span:nth-of-type(3){animation-delay:.8s}
 .mesh span:nth-of-type(4){animation-delay:1.2s}
-.mesh span:nth-of-type(5){animation-delay:1.6s}
-@keyframes hop{0%{opacity:1}55%{opacity:.35}}
+.mesh span:nth-of-type(5){animation-delay:1.6s;animation-name:land}
+@keyframes hop{0%{opacity:1;transform:translateY(-3px)}6.6%{opacity:.35;transform:none}}
+@keyframes land{0%{opacity:1;transform:translateY(-3px)}25%{opacity:.35;transform:none}}
 .mesh-note{margin-top:12px;font-size:14px;line-height:1.6;color:var(--muted)}
 .mesh-note a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.mesh span{animation:none;opacity:1}}
+
+/* the commit this page was built from, to compare with the latest on main */
+.foot{padding-bottom:28px;font-size:13px;line-height:1.6;color:var(--muted)}
+.foot p{border-top:1px solid var(--rule);padding-top:20px}
+.foot a{color:var(--muted)}
 
 /* shown only when JavaScript is disabled */
 .nojs{border-top:1px solid var(--rule);padding:28px 0 56px;font-size:14px;line-height:1.65;color:var(--accent-ink);font-weight:700}

@@ -41,5 +41,12 @@
 
   <noscript><p class="nojs">You turned JavaScript off. So did we. Great minds.</p></noscript>
 </main>
+
+<!-- The commit this page was built from. GitHub Actions sets GITHUB_SHA during the build; compare it with the latest commit on main to see whether the live site is behind. -->
+{% set sha = get_env(name="GITHUB_SHA", default="") %}
+<footer class="foot wrap">
+  {% if sha %}<p>built from <a href="https://github.com/Arshia-r-m/arsh/commit/{{ sha }}" title="{{ sha }}"><code>{{ sha | truncate(length=7, end="") }}</code></a></p>
+  {% else %}<p>local build, not from CI</p>{% endif %}
+</footer>
 </body>
 </html>

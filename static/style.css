@@ -106,6 +106,11 @@ blockquote cite{display:block;margin-top:10px;font-style:normal;font-size:14px;l
 .mesh-note a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.mesh span{animation:none;opacity:1}}
 
+/* the commit this page was built from, to compare with the latest on main */
+.foot{padding-bottom:28px;font-size:13px;line-height:1.6;color:var(--muted)}
+.foot p{border-top:1px solid var(--rule);padding-top:20px}
+.foot a{color:var(--muted)}
+
 /* shown only when JavaScript is disabled */
 .nojs{border-top:1px solid var(--rule);padding:28px 0 56px;font-size:14px;line-height:1.65;color:var(--accent-ink);font-weight:700}
 

@@ -13,7 +13,8 @@
 <meta property="og:type" content="{% block og_type %}website{% endblock og_type %}">
 {% if current_url is defined %}<meta property="og:url" content="{{ current_url | safe }}">{% endif %}
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="/style.css">
+<!-- ?h=<hash of the file>: a new URL whenever the CSS changes, so no browser keeps an old copy against new HTML -->
+<link rel="stylesheet" href="{{ get_url(path="style.css", cachebust=true) }}">
 <link rel="alternate" type="application/atom+xml" title="Arsh: posts" href="/atom.xml">
 </head>
 <body>

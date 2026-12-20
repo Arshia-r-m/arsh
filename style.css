@@ -80,6 +80,27 @@ blockquote cite{display:block;margin-top:10px;font-style:normal;font-size:14px;l
 .soon{margin-top:22px;font-size:15px;line-height:1.6;color:var(--muted)}
 .prose{font-size:18px;line-height:1.6;max-width:var(--measure)}
 .prose + .prose{margin-top:14px}
+.nowrap{white-space:nowrap}
+
+/* keys */
+.keyring{margin-top:28px}
+.keyring dt{font-weight:700}
+.keyring dd{margin:8px 0 0}
+.npub{display:block;font-family:var(--font-mono);font-size:15px;line-height:1.5;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;cursor:text;padding:10px 12px;border:1px solid var(--rule);border-left:3px solid var(--accent)}
+.npub::selection{background:var(--accent);color:var(--bg)}
+/* relay mesh: the note hops key → relay → relay → relay → you, one stop at a time, then rests */
+.mesh{display:flex;align-items:center;gap:6px;margin-top:16px;font-size:20px;line-height:1}
+.mesh i{flex:1 1 0;max-width:44px;border-top:1px dashed var(--rule)}
+.mesh span{animation:hop 6s steps(1,end) infinite;opacity:.35}
+.mesh span:nth-of-type(1){animation-delay:0s}
+.mesh span:nth-of-type(2){animation-delay:.4s}
+.mesh span:nth-of-type(3){animation-delay:.8s}
+.mesh span:nth-of-type(4){animation-delay:1.2s}
+.mesh span:nth-of-type(5){animation-delay:1.6s}
+@keyframes hop{0%{opacity:1}55%{opacity:.35}}
+.mesh-note{margin-top:12px;font-size:14px;line-height:1.6;color:var(--muted)}
+.mesh-note a{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.mesh span{animation:none;opacity:1}}
 
 /* shown only when JavaScript is disabled */
 .nojs{border-top:1px solid var(--rule);padding:28px 0 56px;font-size:14px;line-height:1.65;color:var(--accent-ink);font-weight:700}

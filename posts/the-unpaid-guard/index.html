@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+
+<title>The Unpaid Guard — Arsh</title>
+<meta name="description" content="How a dusty old laptop cured my house anxiety. Mostly.">
+<link rel="canonical" href="https://unico.quest/posts/the-unpaid-guard/">
+<meta property="og:title" content="The Unpaid Guard — Arsh">
+<meta property="og:description" content="How a dusty old laptop cured my house anxiety. Mostly.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://unico.quest/posts/the-unpaid-guard/">
+<link rel="icon" href="data:,">
+<!-- ?h=<hash of the file>: a new URL whenever the CSS changes, so no browser keeps an old copy against new HTML -->
+<link rel="stylesheet" href="https://unico.quest/style.css?h=45c995c001476c32852b">
+<link rel="alternate" type="application/atom+xml" title="Arsh: posts" href="/atom.xml">
+</head>
+<body>
+<!-- You are reading the source. Good instinct. There are no scripts on this site, and every page refuses to run any: see Content-Security-Policy in the head. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <p class="promise">no trackers · no cookies · no JavaScript (it knows what it did)</p>
+    
+    <nav aria-label="Site">
+      <a href="/#manifesto">manifesto</a>
+      <a href="/#build">what I build</a>
+      <a href="/posts/">posts</a>
+      <a href="/#keys">keys</a>
+      <a href="/#contact">contact</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+
+  <article class="post">
+    <p class="kicker"><a href="/posts/">Posts</a></p>
+    <h1>The Unpaid Guard</h1>
+    
+    <p class="meta"><time datetime="2026-12-28">2026-12-28</time> · 2 min read · <a href="https://unico.quest/tags/self-hosting/">#self-hosting</a> <a href="https://unico.quest/tags/open-source/">#open-source</a></p>
+    <div class="body">
+<p>At 08:55 I leave the house and feel great. At 08:57 I wonder if I locked the door. By dinner I’m with friends, but in my head I’m walking through every room. The real problem wasn’t burglars. It was not knowing.</p>
+<p>A neighbour would learn my schedule. A dog needs a babysitter too. A cloud camera puts your living room on someone else’s computers and turns into a brick if the company folds.</p>
+<p>So I hired a guard: Gerald, a dusty old laptop I don’t pay.</p>
+<h2 id="how-gerald-works">How Gerald works</h2>
+<p>Gerald watches through a webcam: go2rtc brings the stream in, the watcher runs in Docker Compose, and OpenVINO looks for people on the laptop itself. Frames are discarded. Only the alert leaves the house, photo or text, through a Telegram bot to my phone and the housemates I’ve approved.</p>
+<h2 id="what-it-s-worth">What it’s worth</h2>
+<p>My housemates and I can ask for a look from our phones, and we all get every alert. Anyone I approve can switch Gerald off, and he tells everyone who did it. An old laptop got a job; there’s no subscription. He isn’t watching all the time, he can’t see in the dark, and he can’t tell me whether I locked the door. He’s a way to check in, not a security system.</p>
+<p><a rel="noreferrer external" href="https://github.com/Arshia-r-m/house-watch">House Watch is open source.</a></p>
+<p>Now I only worry about normal things. Like the oven. Gerald can’t help with the oven. Yet.</p>
+
+    </div>
+    <nav class="post-foot" aria-label="Post navigation">
+      <a href="/posts/">← All posts</a>
+      
+      <span class="post-nav"><a href="/posts/how-this-site-is-built/">How this site is built →</a></span>
+      
+    </nav>
+  </article>
+
+
+  <noscript><p class="nojs">You turned JavaScript off. So did we. Great minds.</p></noscript>
+</main>
+
+<!-- The commit this page was built from. GitHub Actions sets GITHUB_SHA during the build; compare it with the latest commit on main to see whether the live site is behind. -->
+
+<footer class="foot wrap">
+  <p>built from <a href="https://github.com/Arshia-r-m/arsh/commit/ccae1ba8ac9091ee6fa301cc64530ff3015ff74c" title="ccae1ba8ac9091ee6fa301cc64530ff3015ff74c"><code>ccae1ba</code></a></p>
+  
+</footer>
+</body>
+</html>

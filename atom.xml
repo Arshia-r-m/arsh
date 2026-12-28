@@ -6,8 +6,32 @@
     <link rel="self" type="application/atom+xml" href="https://unico.quest/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://unico.quest"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2026-11-25T00:00:00+00:00</updated>
+    <updated>2026-12-28T00:00:00+00:00</updated>
     <id>https://unico.quest/atom.xml</id>
+    <entry xml:lang="en">
+        <title>The Unpaid Guard</title>
+        <published>2026-12-28T00:00:00+00:00</published>
+        <updated>2026-12-28T00:00:00+00:00</updated>
+        
+        <author>
+            <name>Arsh</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://unico.quest/posts/the-unpaid-guard/"/>
+        <id>https://unico.quest/posts/the-unpaid-guard/</id>
+        
+        <content type="html" xml:base="https://unico.quest/posts/the-unpaid-guard/">&lt;p&gt;At 08:55 I leave the house and feel great. At 08:57 I wonder if I locked the door. By dinner I’m with friends, but in my head I’m walking through every room. The real problem wasn’t burglars. It was not knowing.&lt;/p&gt;
+&lt;p&gt;A neighbour would learn my schedule. A dog needs a babysitter too. A cloud camera puts your living room on someone else’s computers and turns into a brick if the company folds.&lt;/p&gt;
+&lt;p&gt;So I hired a guard: Gerald, a dusty old laptop I don’t pay.&lt;/p&gt;
+&lt;h2 id=&quot;how-gerald-works&quot;&gt;How Gerald works&lt;/h2&gt;
+&lt;p&gt;Gerald watches through a webcam: go2rtc brings the stream in, the watcher runs in Docker Compose, and OpenVINO looks for people on the laptop itself. Frames are discarded. Only the alert leaves the house, photo or text, through a Telegram bot to my phone and the housemates I’ve approved.&lt;/p&gt;
+&lt;h2 id=&quot;what-it-s-worth&quot;&gt;What it’s worth&lt;/h2&gt;
+&lt;p&gt;My housemates and I can ask for a look from our phones, and we all get every alert. Anyone I approve can switch Gerald off, and he tells everyone who did it. An old laptop got a job; there’s no subscription. He isn’t watching all the time, he can’t see in the dark, and he can’t tell me whether I locked the door. He’s a way to check in, not a security system.&lt;/p&gt;
+&lt;p&gt;&lt;a rel=&quot;noreferrer external&quot; href=&quot;https://github.com/Arshia-r-m/house-watch&quot;&gt;House Watch is open source.&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Now I only worry about normal things. Like the oven. Gerald can’t help with the oven. Yet.&lt;/p&gt;
+</content>
+        
+    </entry>
     <entry xml:lang="en">
         <title>How this site is built</title>
         <published>2026-11-25T00:00:00+00:00</published>

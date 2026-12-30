@@ -6,8 +6,37 @@
     <link rel="self" type="application/atom+xml" href="https://unico.quest/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://unico.quest"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2026-12-28T00:00:00+00:00</updated>
+    <updated>2026-12-30T00:00:00+00:00</updated>
     <id>https://unico.quest/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Waystone and Hashstone: two plans for the day secp256k1 breaks</title>
+        <published>2026-12-30T00:00:00+00:00</published>
+        <updated>2026-12-30T00:00:00+00:00</updated>
+        
+        <author>
+            <name>Arsh</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://unico.quest/posts/waystone-vs-hashstone/"/>
+        <id>https://unico.quest/posts/waystone-vs-hashstone/</id>
+        
+        <content type="html" xml:base="https://unico.quest/posts/waystone-vs-hashstone/">&lt;p&gt;Earlier this month, two groups of Bitcoin developers published plans for the same thing: a new kind of address whose signatures don’t depend on the cryptography a quantum computer is expected to break. They agree on the address, on the new signature schemes, and on the point of the exercise. They disagree on one question, and it’s the one worth understanding: may you still spend with the curve Bitcoin uses today?&lt;/p&gt;
+&lt;h2 id=&quot;what-both-plans-do&quot;&gt;What both plans do&lt;/h2&gt;
+&lt;p&gt;Both add an output type called P2MR, from BIP 360. Coins are locked to a tree of spending conditions, and your public key stays hidden until you spend. The scripts build on Taproot’s.&lt;/p&gt;
+&lt;p&gt;A key in that tree can be one of three things. P-521, a bigger elliptic curve: small signatures, not quantum-safe, a larger safety margin. SHRINCS, a hash-based scheme from BIP 363 whose security rests only on SHA-256: quantum-safe, with signatures from about 550 to almost 6,000 bytes. Or both at once, so a thief has to break two schemes instead of one.&lt;/p&gt;
+&lt;p&gt;Neither plan has an activation date. Both are proposals.&lt;/p&gt;
+&lt;h2 id=&quot;the-one-difference&quot;&gt;The one difference&lt;/h2&gt;
+&lt;p&gt;&lt;a rel=&quot;noreferrer external&quot; href=&quot;https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789&quot;&gt;Waystone&lt;/a&gt; (Pieter Wuille and co-authors, 17 December) has no option for secp256k1 on its own. Every key must include P-521, SHRINCS, or both. Today’s curve can be added on top, never alone. Their reasoning: a proposal whose purpose is stronger cryptography fails if broad adoption still relies on 256-bit elliptic curves. The promise is also observable. Any address starting with &lt;code&gt;bc1z&lt;/code&gt; means “safe against a weakened secp256k1”, so anyone can count on chain how many coins have moved to stronger cryptography.&lt;/p&gt;
+&lt;p&gt;&lt;a rel=&quot;noreferrer external&quot; href=&quot;https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835&quot;&gt;Hashstone&lt;/a&gt; (James O’Beirne and co-authors, 19 December) keeps secp256k1 alone, with a P-521 or SHRINCS path in reserve. If you don’t reuse an address, you keep spending as you do today, and the reserve path is there if the old curve breaks. Their reasoning: nobody knows of a weakness in secp256k1, the choice should be the holder’s, small signatures matter for payment channels and small balances, and keeping the old curve in the new address type means a future consensus can’t retire it by accident.&lt;/p&gt;
+&lt;p&gt;Matt Corallo, a Waystone co-author, answered in Hashstone’s own thread: a reserve path protects a coin only while its public key stays secret, and Bitcoin today shares public keys in many ways, from hardware wallets to watch-only wallets.&lt;/p&gt;
+&lt;h2 id=&quot;where-it-stands&quot;&gt;Where it stands&lt;/h2&gt;
+&lt;p&gt;Both sides moved in the first week. Waystone dropped its “tripwire”, a switch that would have turned P-521 off if the hash-based scheme didn’t arrive. Hashstone added P-521. What’s left is the question above.&lt;/p&gt;
+&lt;h2 id=&quot;the-series&quot;&gt;The series&lt;/h2&gt;
+&lt;p&gt;I made &lt;a rel=&quot;noreferrer external&quot; href=&quot;https://www.youtube.com/playlist?list=PLPb-aPFFjSIE&quot;&gt;Bitcoin vs Quantum&lt;/a&gt; to get to this point from zero. Episodes 1 to 4 cover what a quantum computer can break, which coins are already exposed, BIP 360 and hash-based signatures. &lt;a rel=&quot;noreferrer external&quot; href=&quot;https://www.youtube.com/watch?v=2YC8cyAc2kc&quot;&gt;Episode 5&lt;/a&gt; covers Waystone; &lt;a rel=&quot;noreferrer external&quot; href=&quot;https://www.youtube.com/watch?v=XpZ86IpVxTw&quot;&gt;episode 6&lt;/a&gt; covers Hashstone.&lt;/p&gt;
+&lt;p&gt;Sources: the two Delving Bitcoin posts linked above, &lt;a rel=&quot;noreferrer external&quot; href=&quot;https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki&quot;&gt;BIP 360&lt;/a&gt; and &lt;a rel=&quot;noreferrer external&quot; href=&quot;https://github.com/bitcoin/bips/pull/2407&quot;&gt;BIP 363&lt;/a&gt;.&lt;/p&gt;
+</content>
+        
+    </entry>
     <entry xml:lang="en">
         <title>The Unpaid Guard</title>
         <published>2026-12-28T00:00:00+00:00</published>

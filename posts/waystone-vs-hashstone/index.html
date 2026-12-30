@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+
+<title>Waystone and Hashstone: two plans for the day secp256k1 breaks — Arsh</title>
+<meta name="description" content="Two December proposals agree on almost everything except one question: may Bitcoin&#39;s current curve still be used on its own?">
+<link rel="canonical" href="https://unico.quest/posts/waystone-vs-hashstone/">
+<meta property="og:title" content="Waystone and Hashstone: two plans for the day secp256k1 breaks — Arsh">
+<meta property="og:description" content="Two December proposals agree on almost everything except one question: may Bitcoin&#39;s current curve still be used on its own?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://unico.quest/posts/waystone-vs-hashstone/">
+<link rel="icon" href="data:,">
+<!-- ?h=<hash of the file>: a new URL whenever the CSS changes, so no browser keeps an old copy against new HTML -->
+<link rel="stylesheet" href="https://unico.quest/style.css?h=45c995c001476c32852b">
+<link rel="alternate" type="application/atom+xml" title="Arsh: posts" href="/atom.xml">
+</head>
+<body>
+<!-- You are reading the source. Good instinct. There are no scripts on this site, and every page refuses to run any: see Content-Security-Policy in the head. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <p class="promise">no trackers · no cookies · no JavaScript (it knows what it did)</p>
+    
+    <nav aria-label="Site">
+      <a href="/#manifesto">manifesto</a>
+      <a href="/#build">what I build</a>
+      <a href="/posts/">posts</a>
+      <a href="/#keys">keys</a>
+      <a href="/#contact">contact</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+
+  <article class="post">
+    <p class="kicker"><a href="/posts/">Posts</a></p>
+    <h1>Waystone and Hashstone: two plans for the day secp256k1 breaks</h1>
+    
+    <p class="meta"><time datetime="2026-12-30">2026-12-30</time> · 3 min read · <a href="https://unico.quest/tags/bitcoin/">#bitcoin</a> <a href="https://unico.quest/tags/cryptography/">#cryptography</a></p>
+    <div class="body">
+<p>Earlier this month, two groups of Bitcoin developers published plans for the same thing: a new kind of address whose signatures don’t depend on the cryptography a quantum computer is expected to break. They agree on the address, on the new signature schemes, and on the point of the exercise. They disagree on one question, and it’s the one worth understanding: may you still spend with the curve Bitcoin uses today?</p>
+<h2 id="what-both-plans-do">What both plans do</h2>
+<p>Both add an output type called P2MR, from BIP 360. Coins are locked to a tree of spending conditions, and your public key stays hidden until you spend. The scripts build on Taproot’s.</p>
+<p>A key in that tree can be one of three things. P-521, a bigger elliptic curve: small signatures, not quantum-safe, a larger safety margin. SHRINCS, a hash-based scheme from BIP 363 whose security rests only on SHA-256: quantum-safe, with signatures from about 550 to almost 6,000 bytes. Or both at once, so a thief has to break two schemes instead of one.</p>
+<p>Neither plan has an activation date. Both are proposals.</p>
+<h2 id="the-one-difference">The one difference</h2>
+<p><a rel="noreferrer external" href="https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789">Waystone</a> (Pieter Wuille and co-authors, 17 December) has no option for secp256k1 on its own. Every key must include P-521, SHRINCS, or both. Today’s curve can be added on top, never alone. Their reasoning: a proposal whose purpose is stronger cryptography fails if broad adoption still relies on 256-bit elliptic curves. The promise is also observable. Any address starting with <code>bc1z</code> means “safe against a weakened secp256k1”, so anyone can count on chain how many coins have moved to stronger cryptography.</p>
+<p><a rel="noreferrer external" href="https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835">Hashstone</a> (James O’Beirne and co-authors, 19 December) keeps secp256k1 alone, with a P-521 or SHRINCS path in reserve. If you don’t reuse an address, you keep spending as you do today, and the reserve path is there if the old curve breaks. Their reasoning: nobody knows of a weakness in secp256k1, the choice should be the holder’s, small signatures matter for payment channels and small balances, and keeping the old curve in the new address type means a future consensus can’t retire it by accident.</p>
+<p>Matt Corallo, a Waystone co-author, answered in Hashstone’s own thread: a reserve path protects a coin only while its public key stays secret, and Bitcoin today shares public keys in many ways, from hardware wallets to watch-only wallets.</p>
+<h2 id="where-it-stands">Where it stands</h2>
+<p>Both sides moved in the first week. Waystone dropped its “tripwire”, a switch that would have turned P-521 off if the hash-based scheme didn’t arrive. Hashstone added P-521. What’s left is the question above.</p>
+<h2 id="the-series">The series</h2>
+<p>I made <a rel="noreferrer external" href="https://www.youtube.com/playlist?list=PLPb-aPFFjSIE">Bitcoin vs Quantum</a> to get to this point from zero. Episodes 1 to 4 cover what a quantum computer can break, which coins are already exposed, BIP 360 and hash-based signatures. <a rel="noreferrer external" href="https://www.youtube.com/watch?v=2YC8cyAc2kc">Episode 5</a> covers Waystone; <a rel="noreferrer external" href="https://www.youtube.com/watch?v=XpZ86IpVxTw">episode 6</a> covers Hashstone.</p>
+<p>Sources: the two Delving Bitcoin posts linked above, <a rel="noreferrer external" href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki">BIP 360</a> and <a rel="noreferrer external" href="https://github.com/bitcoin/bips/pull/2407">BIP 363</a>.</p>
+
+    </div>
+    <nav class="post-foot" aria-label="Post navigation">
+      <a href="/posts/">← All posts</a>
+      
+      <span class="post-nav"><a href="/posts/the-unpaid-guard/">The Unpaid Guard →</a></span>
+      
+    </nav>
+  </article>
+
+
+  <noscript><p class="nojs">You turned JavaScript off. So did we. Great minds.</p></noscript>
+</main>
+
+<!-- The commit this page was built from. GitHub Actions sets GITHUB_SHA during the build; compare it with the latest commit on main to see whether the live site is behind. -->
+
+<footer class="foot wrap">
+  <p>built from <a href="https://github.com/Arshia-r-m/arsh/commit/ef5651a8c18ff47f152504b63510abf1a309736c" title="ef5651a8c18ff47f152504b63510abf1a309736c"><code>ef5651a</code></a></p>
+  
+</footer>
+</body>
+</html>

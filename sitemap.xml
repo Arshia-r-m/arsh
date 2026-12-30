@@ -7,6 +7,10 @@
         <loc>https://unico.quest/posts/</loc>
     </url>
     <url>
+        <loc>https://unico.quest/posts/dictula/</loc>
+        <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
         <loc>https://unico.quest/posts/how-this-site-is-built/</loc>
         <lastmod>2026-11-25</lastmod>
     </url>
@@ -20,6 +24,9 @@
     </url>
     <url>
         <loc>https://unico.quest/tags/</loc>
+    </url>
+    <url>
+        <loc>https://unico.quest/tags/android/</loc>
     </url>
     <url>
         <loc>https://unico.quest/tags/bitcoin/</loc>
